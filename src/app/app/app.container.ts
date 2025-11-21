@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Person } from '../core/interfaces/Person';
+import { Person, SelectablePerson } from '../core/interfaces/Person';
 import { PersonService } from '../core/services/person.service';
 import { Store } from '@ngrx/store';
 import { PersonState } from '../core/interfaces/state.interface';
@@ -23,13 +23,8 @@ export class AppContainer  {
   persons$ = this.sandbox.persons$;
   sizeSelection$ = this.sandbox.sizeSelection$;
 
-  onToggleSelected(person: Person) {
-    // Dispatch select or deselect action based on current selection state
-    if ((person as any).selected) { 
-      this.sandbox['store'].dispatch({ type: '[Person] Deselect Person', personId: person.id });
-    } else {
-      this.sandbox['store'].dispatch({ type: '[Person] Select Person', personId: person.id, selected: true });
-    }
+  onToggleSelected(person: SelectablePerson) {
+    this.sandbox.selectPerson(person.id, !person.selected);
   }
 
   trackByFn(index, person: Person) {

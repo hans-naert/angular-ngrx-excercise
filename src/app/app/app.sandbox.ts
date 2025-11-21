@@ -2,7 +2,7 @@ import { inject, Injectable } from "@angular/core";
 import { PersonState } from "../core/interfaces/state.interface";
 import { Store } from "@ngrx/store";
 import { PersonRestService } from "../core/services/person.rest.service";
-import { personLoadAction, personLoadFailureAction, personLoadSuccessAction } from "../core/store/person/person.actions";
+import { personLoadAction, personLoadFailureAction, personLoadSuccessAction, personSelectAction } from "../core/store/person/person.actions";
 import { firstValueFrom } from "rxjs";
 
 @Injectable({ providedIn: 'root' })
@@ -21,6 +21,10 @@ export class AppSandbox {
     } catch (error) {
       this.store.dispatch(personLoadFailureAction({ errorMessage: error.toString() }));
     }
+  }
+
+ public selectPerson(personId: number, selected: boolean) {
+    this.store.dispatch(personSelectAction({ personId, selected }));
   }
 
   public persons$ = this.store.select(state => state.personState.persons);
