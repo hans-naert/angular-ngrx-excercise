@@ -14,12 +14,23 @@ export class AppContainer  {
 
   sandbox = inject(AppSandbox);
 
+  
+
   ngOnInit() {
     this.sandbox.loadPersons();
   }
 
   persons$ = this.sandbox.persons$;
+  sizeSelection$ = this.sandbox.sizeSelection$;
 
+  onToggleSelected(person: Person) {
+    // Dispatch select or deselect action based on current selection state
+    if ((person as any).selected) { 
+      this.sandbox['store'].dispatch({ type: '[Person] Deselect Person', personId: person.id });
+    } else {
+      this.sandbox['store'].dispatch({ type: '[Person] Select Person', personId: person.id, selected: true });
+    }
+  }
 
   trackByFn(index, person: Person) {
     return person.id;

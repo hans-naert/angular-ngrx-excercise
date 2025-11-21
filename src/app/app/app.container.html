@@ -1,4 +1,4 @@
-<app-header></app-header>
+<app-header [sizeSelection]="sizeSelection$ | async"></app-header>
 <div class="persons-container">
-  <app-person [person]="person" *ngFor="let person of persons$ | async; trackBy: trackByFn"></app-person>
+  <app-person [person]="person" *ngFor="let person of persons$ | async; trackBy: trackByFn" (toggleSelected)="onToggleSelected(person)"></app-person>
 </div>

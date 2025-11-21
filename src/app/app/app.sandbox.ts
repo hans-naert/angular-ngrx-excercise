@@ -25,4 +25,6 @@ export class AppSandbox {
 
   public persons$ = this.store.select(state => state.personState.persons);
 
+  public sizeSelection$ = this.store.select(state => state.personState.total_selected);
+
 }

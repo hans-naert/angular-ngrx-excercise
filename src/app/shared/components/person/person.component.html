@@ -2,6 +2,6 @@
   <div class="name">{{person.first_name}} {{person.last_name}}</div>
   <div class="email">{{person.email}}</div>
   <div class="avatar"><img src="{{person.avatar}}"></div>
-<!--  <button class="btn btn-block" [ngClass]="{'btn-danger': person.selected, 'btn-primary': !person.selected}" (click)="toggleSelected.emit()">{{person.selected ? 'Remove' : 'Add'}}</button>-->
-  <button class="btn btn-block btn-primary">Add</button>
+  <button class="btn btn-block" [ngClass]="{'btn-danger': person.selected, 'btn-primary': !person.selected}" (click)="toggleSelected.emit()">{{person.selected ? 'Remove' : 'Add'}}</button>
+<!--  <button class="btn btn-block btn-primary">Add</button>-->
 </div>
