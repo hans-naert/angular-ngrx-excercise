@@ -8,6 +8,8 @@ export class PersonRestService {
   constructor(private http: HttpClient) {}
 
   getUsers$(): Observable<Persons> {
-    return this.http.get<Persons>(`https://reqres.in/api/users?page=1`);
+    return this.http.get<Persons>(`https://reqres.in/api/users?page=1`,
+      {headers: { 'x-api-key': 'reqres-free-v1'}}
+    );
   }
 }
