@@ -1,9 +1,13 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs/internal/BehaviorSubject';
 import { Observable } from 'rxjs/internal/Observable';
 import { take } from 'rxjs/operators';
 import { PersonRestService } from './person.rest.service';
 import { Person } from '../interfaces/Person';
+import { PersonState } from '../interfaces/state.interface';
+import { Store } from '@ngrx/store';
+import { personLoadAction, personLoadSuccessAction, personLoadFailureAction } from '../store/person/person.actions';
+import { firstValueFrom } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class PersonService {
@@ -15,11 +19,19 @@ export class PersonService {
     return this._persons$.asObservable();
   }
 
-  constructor(private personRestService: PersonRestService) {
-    this.personRestService.getUsers$()
-      .pipe(take(1))
-      .subscribe(persons => {
-        this._persons$.next(persons.data);
-    });
+
+  private store = inject(Store<PersonState>)
+
+  private personRestService = inject(PersonRestService);
+
+   async loadPersons() {
+    this.store.dispatch(personLoadAction());
+
+    try {
+      const persons = await firstValueFrom(this.personRestService.getUsers$());
+      this.store.dispatch(personLoadSuccessAction({ persons: persons.data }));
+    } catch (error) {
+      this.store.dispatch(personLoadFailureAction({ errorMessage: error.toString() }));
+    }
   }
 }

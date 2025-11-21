@@ -21,8 +21,8 @@ function loadPersonsReducer(state: PersonState) {
 
 function loadPersonsSuccessReducer(state: PersonState, payload: { persons: any }) {
   return {
-    ...initialState,   
-    persons: [payload.persons],
+    ...state,   
+    persons: payload.persons,
     loading: false,
     loaded: true,
     failed: false
