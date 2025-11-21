@@ -3,6 +3,7 @@ import { Person } from '../core/interfaces/Person';
 import { PersonService } from '../core/services/person.service';
 import { Store } from '@ngrx/store';
 import { PersonState } from '../core/interfaces/state.interface';
+import { AppSandbox } from './app.sandbox';
 
 @Component({
   selector: 'app-root',
@@ -11,16 +12,13 @@ import { PersonState } from '../core/interfaces/state.interface';
 })
 export class AppContainer  {
 
+  sandbox = inject(AppSandbox);
 
   ngOnInit() {
-    this.personService.loadPersons();
+    this.sandbox.loadPersons();
   }
 
-  private store = inject(Store<PersonState>)
-
-  private personService = inject(PersonService);
-
-  persons$ = this.store.select(state => state.personState.persons);
+  persons$ = this.sandbox.persons$;
 
 
   trackByFn(index, person: Person) {

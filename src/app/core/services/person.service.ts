@@ -20,18 +20,4 @@ export class PersonService {
   }
 
 
-  private store = inject(Store<PersonState>)
-
-  private personRestService = inject(PersonRestService);
-
-   async loadPersons() {
-    this.store.dispatch(personLoadAction());
-
-    try {
-      const persons = await firstValueFrom(this.personRestService.getUsers$());
-      this.store.dispatch(personLoadSuccessAction({ persons: persons.data }));
-    } catch (error) {
-      this.store.dispatch(personLoadFailureAction({ errorMessage: error.toString() }));
-    }
-  }
 }
