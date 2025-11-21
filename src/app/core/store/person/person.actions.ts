@@ -13,3 +13,13 @@ export const personLoadFailureAction = createAction(
   '[Person] Load Persons Failure',
   props<{ errorMessage: string }>()
 );
+
+export const personSelectAction = createAction(
+  '[Person] Select Person',
+  props<{ personId: number, selected: boolean }>()
+);
+
+export const personDeselectAction = createAction(
+  '[Person] Deselect Person',
+  props<{ personId: number }>()
+);
